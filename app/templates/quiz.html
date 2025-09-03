@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz słówek</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/style.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">
+    <div class="card shadow p-4" style="max-width: 500px; width: 100%">
+        
+        <!-- 🟢 Nagłówek rundy -->
+        <div class="text-center mb-3">
+            <h4 class="font-serif-display">Runda {{ runda }}</h4>
+        </div>
+        
+        <!-- Pasek postępu i numer pytania -->
+        <div class="mb-3">
+            <div class="text-center mb-2">
+                <strong>Poprawne odpowiedzi: {{ punkty }} z {{ maks }}</strong>
+            </div>
+            <div class="progress custom-progress">
+                <div class="progress-bar custom-bar" role="progressbar"
+                    style="width: {{ procent }}%;" aria-valuenow="{{ procent }}"
+                    aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+        <h2 class="text-center mb-4 font-serif-display">Definicja</h2>
+        <p class="text-center fs-5">{{ definicja or '' }}</p>
+
+        {% if wynik %}
+            <div class="alert alert-info mt-3">
+                {{ wynik }}
+            </div>
+        {% endif %}
+
+        {% if nowa_runda %}
+            <form action="{{ url_for('start_rundy') }}" method="get" class="text-center mt-4">
+                <div class="d-flex flex-column gap-2">
+                    <button type="submit" class="btn btn-primary">Kontynuuj do nowej rundy</button>
+                </div>
+            </form>
+        {% else %}
+            <form method="POST" class="text-center">
+                <div class="mb-3">
+                    <input type="text" name="odpowiedz" class="form-control" placeholder="Twoja odpowiedź" required autocomplete="off" autofocus>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <button type="submit" class="btn btn-primary">Sprawdź</button>
+                </div>
+            </form>
+        {% endif %}
+
+        
+        <!-- Hiszpańskie znaki -->
+        <div class="text-center mt-3">
+            <!-- <p class="text-muted mb-1">📌 Kliknij, by wstawić znak:</p> -->
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                {% for znak in ['å', 'Å', 'ä', 'Ä', 'ö', 'Ö', 'á', 'Á', 'é', 'É', 'í', 'Í', 'ó', 'Ó', 'ú', 'Ú', 'ü', 'Ü', 'ñ', 'Ñ', '¡', '¿'] %}
+                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                            onclick="wstawZnak('{{ znak }}')">{{ znak }}</button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <form method="POST" class="text-center mt-3">
+            <div class="d-flex flex-column gap-2">
+                <button type="button" class="btn btn-danger" onclick="zakonczQuiz()">Zakończ quiz</button>
+            </div>
+        </form>
+
+    </div>
+    <script>
+        function wstawZnak(znak) {
+            const pole = document.querySelector('input[name="odpowiedz"]');
+            const start = pole.selectionStart;
+            const end = pole.selectionEnd;
+            const tekst = pole.value;
+            pole.value = tekst.slice(0, start) + znak + tekst.slice(end);
+            pole.focus();
+            pole.setSelectionRange(start + 1, start + 1);
+        }
+
+        function zakonczQuiz() {
+            const form = document.querySelector('form');
+            if (!form) {
+                // Jeśli nie ma formularza, po prostu przejdź na koniec
+                window.location.href = "{{ url_for('koniec') }}";
+                return;
+            }
+            const input = form.querySelector('input[name="odpowiedz"]');
+            if (input) {
+                input.value = 'exit';
+                form.submit();
+            } else {
+                // jeśli nie ma pola odpowiedzi, przekieruj ręcznie
+                window.location.href = "{{ url_for('koniec') }}";
+            }
+        }
+    </script>
+</body>
+</html>

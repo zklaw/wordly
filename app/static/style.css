@@ -1,0 +1,158 @@
+
+body {
+    color: #18415b;
+}
+
+.bg-light {
+    background-color: #fceec9 !important;
+}
+
+.card {
+    background-color: #fceec9;
+    border: 3px solid #e47157;
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: transparent;
+    border: transparent;
+    font-family: "DM Serif Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    font-style: normal;
+    color: #18415b;
+}
+
+.mb-0{
+    font-weight: inherit;
+}
+
+.text-center{
+    color: #18415b;
+}
+
+.form-label {
+    color: #18415b;
+}
+
+.form-select {
+    color: #18415b;
+    border-radius: 10px;
+    border: 1px solid #e47157;
+    background-color: #fff;
+}
+
+.form-select:focus {
+    outline: none; /* usuwa domyślne niebieskie obramowanie */
+    box-shadow: 0 0 0 0.25rem rgba(231, 113, 87, 0.25); /* opcjonalny cień w Twoim kolorze */
+    border-color: #e47157; /* kolor obramowania po focusie */
+}
+
+.form-control:focus{
+    outline: none; /* usuwa domyślne niebieskie obramowanie */
+    box-shadow: 0 0 0 0.25rem rgba(122, 169, 167, 0.25); /* opcjonalny cień w Twoim kolorze */
+    border-color: #7aa9a0; /* kolor obramowania po focusie */
+}
+
+.btn-success {
+    background: #e47157;
+    border: transparent;
+    border-radius: 10px;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #b85843;
+    border: transparent;
+    border-radius: 10px;
+}
+
+.btn-success:first-child:active,
+.btn-success:active{
+    background-color: #18415b;
+}
+
+.img-fluid{
+    margin: 3%;
+}
+
+.h-runda{
+    font-family: "DM Serif Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    color: #18415b;
+}
+
+/* Kolor tła całego progresbaru */
+.custom-progress {
+    background-color: #fff; /* tło progresbaru */
+    border-radius: 10px;  /* opcjonalnie zaokrąglone rogi */
+}
+
+/* Kolor wypełnienia */
+.custom-progress .custom-bar {
+    background-color:#e47157; /* kolor wypełnionego paska */
+     
+}
+
+.font-serif-display {
+    font-family: "DM Serif Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.font-serif-display-bold {
+    font-family: "DM Serif Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    font-style: normal;
+}
+
+.alert-info{
+    background-color: #c3f4eb;
+    border-color: #7aa9a0;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    background: #18415b;
+    border: transparent;
+    border-radius: 10px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #7aa9a0;
+    border: transparent;
+    border-radius: 10px;
+}
+
+.btn-primary:first-child:active{
+    background-color: #69918a;
+}
+
+.btn-outline-secondary{
+    border-radius: 5px;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:active{
+    background-color: #7aa9a0;
+    border-color: #69918a;
+}
+
+.btn-danger{
+    background-color: #b85843;
+    border-color: #914332;
+    border-radius: 10px;
+}
+
+.btn-danger:hover,
+.btn-danger:active,
+.btn-danger:first-child:active{
+    background-color: #914332;
+    border-color: #914332;
+    border-radius: 10px;
+}
+

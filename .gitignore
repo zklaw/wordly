@@ -1,0 +1,9 @@
+listy_slowek/*
+!listy_slowek/sample_*.txt
+.env
+*.toml
+*.lock
+ikony
+flask_session
+*.bat
+.venv

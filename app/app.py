@@ -6,7 +6,9 @@ import threading
 import time
 from flask_session import Session
 import glob
+from dotenv import load_dotenv
 
+load_dotenv() 
 
 app = Flask(__name__)
 app.secret_key = 'key'
@@ -46,7 +48,7 @@ def clean_old_sessions(path, max_age=24*3600):
 
 @app.route('/start', methods=['GET', 'POST'])
 def start():
-    folder = os.path.join(os.getenv("root_path"),'listy_slowek')
+    folder = os.path.join(os.getenv("ROOT_PATH"),'listy_slowek')
     pliki = [f for f in os.listdir(folder) if f.endswith('.txt')]
 
     if request.method == 'POST':
